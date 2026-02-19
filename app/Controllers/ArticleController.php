@@ -38,16 +38,35 @@ class ArticleController extends BaseController
 
     public function store()
     {
-        $model = new ArticleModel();
+        $validation = \Config\Services::validation();
 
-        $model->save([
+    $rules = [
+        'title' => 'required|min_length[5]',
+        'content' => 'required',
+        'category_id' => 'required',
+        'image' => 'uploaded[image]|is_image[image]|max_size[image,2048]'
+    ];
+
+    if (!$this->validate($rules)) {
+        return redirect()->back()
+            ->withInput()
+            ->with('errors', $validation->getErrors());
+    }
+
+    $file = $this->request->getFile('image');
+    $namaFile = $file->getRandomName();
+    $file->move('uploads', $namaFile);
+
+    $model = new ArticleModel();
+
+    $model->save([
         'title' => $this->request->getPost('title'),
         'content' => $this->request->getPost('content'),
         'category_id' => $this->request->getPost('category_id'),
-        ]);
+        'image' => $namaFile
+    ]);
 
-        return redirect()->to('/')
-        ->with('success', 'Artikel berhasil ditambahkan');
+    return redirect()->to('/')->with('success', 'Artikel berhasil ditambahkan');
     }
 
     public function edit($id)
@@ -64,14 +83,23 @@ class ArticleController extends BaseController
     public function update($id)
     {
         $model = new ArticleModel();
+    $file = $this->request->getFile('image');
 
-        $model->update($id, [
-            'title' => $this->request->getPost('title'),
-            'content' => $this->request->getPost('content'),
-            'category_id' => $this->request->getPost('category_id'),
-        ]);
+    if ($file->isValid() && !$file->hasMoved()) {
+        $namaFile = $file->getRandomName();
+        $file->move('uploads', $namaFile);
+    } else {
+        $namaFile = $this->request->getPost('old_image');
+    }
 
-        return redirect()->to('/')->with('success', 'Artikel berhasil diupdate');
+    $model->update($id, [
+        'title' => $this->request->getPost('title'),
+        'content' => $this->request->getPost('content'),
+        'category_id' => $this->request->getPost('category_id'),
+        'image' => $namaFile
+    ]);
+
+    return redirect()->to('/')->with('success', 'Artikel berhasil diupdate');
     }
 
     public function delete($id)

@@ -12,6 +12,7 @@
     <th>No</th>
     <th>Judul</th>
     <th>Kategori</th>
+    <th>Gambar</th>
     <th>Aksi</th>
 </tr>
 
@@ -20,6 +21,9 @@
     <td><?= $no++ ?></td>
     <td><?= $a['title'] ?></td>
     <td><?= $a['category'] ?></td>
+    <td>
+    <img src="/uploads/<?= $a['image'] ?>" width="100">
+    </td>
     <td>
         <a href="/article/<?= $a['id'] ?>">Detail</a>
         <a href="/articles/edit/<?= $a['id'] ?>">Edit</a>

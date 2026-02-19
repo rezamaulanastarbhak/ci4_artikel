@@ -7,7 +7,7 @@ use CodeIgniter\Model;
 class ArticleModel extends Model
 {
     protected $table = 'articles';
-    protected $allowedFields = ['title', 'content', 'category_id'];
+    protected $allowedFields = ['title', 'content', 'category_id', 'image'];
 
     public function getAll()
     {

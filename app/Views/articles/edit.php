@@ -3,26 +3,34 @@
 
 <h2>Edit Artikel</h2>
 
-<form action="/articles/update/<?= $article['id'] ?>" method="post">
-    <?= csrf_field() ?>
+<form action="/articles/update/<?= $article['id'] ?>" method="post" enctype="multipart/form-data">
+<?= csrf_field() ?>
 
-    <label>Judul</label><br>
-    <input type="text" name="title" value="<?= $article['title'] ?>"><br><br>
+<input type="hidden" name="old_image" value="<?= $article['image'] ?>">
 
-    <label>Isi</label><br>
-    <textarea name="content"><?= $article['content'] ?></textarea><br><br>
+Judul <br>
+<input type="text" name="title" value="<?= $article['title'] ?>"><br><br>
 
-    <label>Kategori</label><br>
-    <select name="category_id">
-        <?php foreach($categories as $c): ?>
-        <option value="<?= $c['id'] ?>"
-            <?= $c['id'] == $article['category_id'] ? 'selected' : '' ?>>
-            <?= $c['name'] ?>
-        </option>
-        <?php endforeach; ?>
-    </select><br><br>
+Isi <br>
+<textarea name="content"><?= $article['content'] ?></textarea><br><br>
 
-    <button type="submit">Update</button>
+Kategori <br>
+<select name="category_id">
+<?php foreach($categories as $c): ?>
+<option value="<?= $c['id'] ?>"
+<?= $c['id']==$article['category_id']?'selected':'' ?>>
+<?= $c['name'] ?>
+</option>
+<?php endforeach ?>
+</select><br><br>
+
+Gambar Lama <br>
+<img src="/uploads/<?= $article['image'] ?>" width="120"><br><br>
+
+Ganti Gambar <br>
+<input type="file" name="image"><br><br>
+
+<button type="submit">Update</button>
 </form>
 
 <?= $this->endSection() ?>
