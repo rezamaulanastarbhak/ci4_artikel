@@ -28,25 +28,58 @@ class ArticleController extends BaseController
     }
 
     public function create()
-{
-    $categoryModel = new CategoryModel();
+    {
+        $categoryModel = new CategoryModel();
 
-    $data['categories'] = $categoryModel->findAll();
+        $data['categories'] = $categoryModel->findAll();
 
-    return view('articles/create', $data);
-}
+        return view('articles/create', $data);
+    }
 
-public function store()
-{
-    $model = new ArticleModel();
+    public function store()
+    {
+        $model = new ArticleModel();
 
-    $model->save([
+        $model->save([
         'title' => $this->request->getPost('title'),
         'content' => $this->request->getPost('content'),
         'category_id' => $this->request->getPost('category_id'),
-    ]);
+        ]);
 
-    return redirect()->to('/')
+        return redirect()->to('/')
         ->with('success', 'Artikel berhasil ditambahkan');
-}
+    }
+
+    public function edit($id)
+    {
+        $articleModel = new ArticleModel();
+        $categoryModel = new CategoryModel();
+
+        $data['article'] = $articleModel->find($id);
+        $data['categories'] = $categoryModel->findAll();
+
+        return view('articles/edit', $data);
+    }
+
+    public function update($id)
+    {
+        $model = new ArticleModel();
+
+        $model->update($id, [
+            'title' => $this->request->getPost('title'),
+            'content' => $this->request->getPost('content'),
+            'category_id' => $this->request->getPost('category_id'),
+        ]);
+
+        return redirect()->to('/')->with('success', 'Artikel berhasil diupdate');
+    }
+
+    public function delete($id)
+    {
+        $model = new ArticleModel();
+        $model->delete($id);
+
+        return redirect()->to('/')->with('success', 'Artikel berhasil dihapus');
+    }
+
 }

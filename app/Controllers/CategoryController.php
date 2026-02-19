@@ -32,4 +32,32 @@ class CategoryController extends BaseController
         return redirect()->to('/categories')
             ->with('success', 'Kategori berhasil ditambahkan');
     }
+
+    public function edit($id)
+    {
+        $model = new CategoryModel();
+        $data['category'] = $model->find($id);
+
+        return view('categories/edit', $data);
+    }
+
+    public function update($id)
+    {
+        $model = new CategoryModel();
+
+        $model->update($id, [
+        'name' => $this->request->getPost('name')
+        ]);
+
+        return redirect()->to('/categories')->with('success', 'Kategori berhasil diupdate');
+    }
+
+    public function delete($id)
+    {
+        $model = new CategoryModel();
+        $model->delete($id);
+
+        return redirect()->to('/categories')->with('success', 'Kategori berhasil dihapus');
+    }
+
 }
