@@ -7,6 +7,12 @@
 
 <h1>Portal Berita CI4</h1>
 <hr>
+<?php if(session()->get('logged_in')): ?>
+
+    Halo, <?= session()->get('name') ?> |
+    <a href="/logout">Logout</a>
+
+<?php endif; ?>
 
 <?= $this->renderSection('content') ?>
 

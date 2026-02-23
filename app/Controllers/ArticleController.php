@@ -29,6 +29,11 @@ class ArticleController extends BaseController
 
     public function create()
     {
+        if (session()->get('role') != 'admin') {
+        return redirect()->to('/')
+               ->with('error', 'Akses ditolak');
+        }
+
         $categoryModel = new CategoryModel();
 
         $data['categories'] = $categoryModel->findAll();
@@ -104,6 +109,10 @@ class ArticleController extends BaseController
 
     public function delete($id)
     {
+        if (session()->get('role') != 'admin') {
+        return redirect()->to('/')
+               ->with('error', 'Akses ditolak');
+    }
         $model = new ArticleModel();
         $model->delete($id);
 
