@@ -29,6 +29,10 @@ $routes->group('', ['filter'=>'auth'], function($routes){
 
 $routes->get('/logout', 'Auth::logout', ['filter' => 'auth']);
 
+$routes->group('api', function($routes){
+    $routes->resource('articles', ['controller' => 'Api\Article']);
+});
+
 //login
 $routes->get('/login', 'Auth::login');
 $routes->post('/login', 'Auth::process');
